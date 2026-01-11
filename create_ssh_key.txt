@@ -52,6 +52,11 @@ Personal settings → SSH keys
 7. Test the connection
 ssh -T git@github.com
 
+8. Switch the remote repo from HTTPS --> SSH
+git remote set-url origin git@github.com:username/repo.git
+
+Verify the current remote repo 
+git remote -v
 
 (Replace github.com with your provider if needed.)
 
