@@ -1,0 +1,15 @@
+version: "5.0.1"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: sql-01
+    environment:
+      POSTGRES_DB: ztsql
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+

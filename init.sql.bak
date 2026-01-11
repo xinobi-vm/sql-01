@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS departments (
+	    dept_id SERIAL PRIMARY KEY,
+	    dept_name VARCHAR(50) UNIQUE NOT NULL
+	);
+
+CREATE TABLE IF NOT EXISTS employees (
+	    emp_id SERIAL PRIMARY KEY,
+	    first_name VARCHAR(50),
+	    last_name VARCHAR(50),
+	    dept_id INT,
+	    CONSTRAINT fk_department
+	      FOREIGN KEY(dept_id) 
+	      REFERENCES departments(dept_id)
+	      ON DELETE CASCADE
+	);
+
+-- Insert into Departments (skips if name already exists)
+INSERT INTO departments (dept_name) 
+VALUES ('Engineering'), ('Security')
+ON CONFLICT (dept_name) DO NOTHING;
+
+-- Insert into Employees
+INSERT INTO employees (first_name, last_name, dept_id) 
+VALUES ('John', 'Doe', 1)
+ON CONFLICT DO NOTHING;
+
